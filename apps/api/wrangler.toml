@@ -4,4 +4,4 @@ compatibility_date = "2024-12-01"
 
 [vars]
 # Set to "false" once the real API is implemented in packages/yeu-continent.
-USE_MOCK = "true"
+USE_MOCK = "false"

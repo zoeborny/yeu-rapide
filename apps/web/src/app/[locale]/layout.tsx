@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import LocaleSwitcher from '@/components/LocaleSwitcher';
-import '../globals.css';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -46,19 +45,15 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const t = await getTranslations('nav');
   return (
-    <html lang={locale}>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          <header className="top">
-            <Link href="/">Yeu Rapide</Link>
-            <nav style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-              <Link href="/trips">{t('trips')}</Link>
-              <LocaleSwitcher />
-            </nav>
-          </header>
-          {children}
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <header className="top">
+        <Link href="/">Yeu Rapide</Link>
+        <nav style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <Link href="/trips">{t('trips')}</Link>
+          <LocaleSwitcher />
+        </nav>
+      </header>
+      {children}
+    </NextIntlClientProvider>
   );
 }

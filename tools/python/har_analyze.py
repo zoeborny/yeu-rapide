@@ -43,8 +43,13 @@ for e in entries:
     if content:
         try:
             data = json.loads(content)
-            keys = sorted(data) if isinstance(data, dict) else f"list[{len(data)}]"
-            print("    response:", data if SHOW else keys)
+            if isinstance(data, dict):
+                summary = sorted(data)
+            elif isinstance(data, list):
+                summary = f"list[{len(data)}]"
+            else:
+                summary = f"{type(data).__name__}"
+            print("    response:", data if SHOW else summary)
         except ValueError:
             print(f"    response: non-JSON, {len(content)} chars")
 print(f"\n{n} ws calls found.")

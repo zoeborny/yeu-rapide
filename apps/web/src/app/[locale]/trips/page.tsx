@@ -2,14 +2,19 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { yeuContinent } from '@yeu-rapide/yeu-continent';
 import type { Trip, TripIntent } from '@yeu-rapide/core';
 
+export const dynamic = 'force-dynamic';
+
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8787';
 const ROUTES = ['fromentine-yeu', 'yeu-fromentine'];
 
 async function loadTrips(route: string, date: string): Promise<Trip[] | null> {
   try {
-    const res = await fetch(`${API}/api/timetable?company=yeu-continent&route=${route}&date=${date}`, {
-      next: { revalidate: 60 },
-    });
+    const res = await fetch(
+      `${API}/api/timetable?company=yeu-continent&route=${route}&date=${date}`,
+      {
+        next: { revalidate: 60 },
+      },
+    );
     if (!res.ok) return null;
     return ((await res.json()) as { trips: Trip[] }).trips;
   } catch {
@@ -80,9 +85,20 @@ export default async function TripsPage({
                 {t('departure')} {trip.departureTime}
               </strong>
               <div className="muted">
-                {soldOut ? t('soldOut') : trip.seatsLeft !== null ? t('seatsLeft', { count: trip.seatsLeft }) : ''}
+                {soldOut
+                  ? t('soldOut')
+                  : trip.seatsLeft !== null
+                    ? t('seatsLeft', { count: trip.seatsLeft })
+                    : ''}
                 {trip.priceMin !== undefined && trip.priceMax !== undefined && (
-                  <> · {t('priceRange', { min: eur.format(trip.priceMin), max: eur.format(trip.priceMax) })}</>
+                  <>
+                    {' '}
+                    ·{' '}
+                    {t('priceRange', {
+                      min: eur.format(trip.priceMin),
+                      max: eur.format(trip.priceMax),
+                    })}
+                  </>
                 )}
               </div>
             </div>
