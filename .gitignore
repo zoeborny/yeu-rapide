@@ -1,0 +1,10 @@
+node_modules
+.next
+dist
+.wrangler
+.env
+.env.local
+*.har
+__pycache__
+.venv
+.DS_Store

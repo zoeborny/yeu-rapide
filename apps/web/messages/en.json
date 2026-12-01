@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Yeu Rapide: book your Île d'Yeu ferry fast",
+    "description": "All ferry times to Île d'Yeu, with seats left and prices. Prepare your official booking in one tap."
+  },
+  "nav": { "home": "Home", "trips": "Crossings", "language": "Français" },
+  "home": {
+    "title": "Book your ferry to Île d'Yeu, faster.",
+    "subtitle": "Every departure of the day, with seats left and prices. One tap prepares your booking on the official site. You only have to pay.",
+    "cta": "See crossings"
+  },
+  "trips": {
+    "title": "Crossings",
+    "route": "Route",
+    "date": "Date",
+    "search": "Search",
+    "seatsLeft": "{count} seats left",
+    "soldOut": "Sold out",
+    "priceRange": "from {min} to {max}",
+    "departure": "Departure",
+    "book": "Prepare my booking",
+    "official": "Official site",
+    "empty": "No crossing found for this date.",
+    "error": "Could not load the timetable right now."
+  },
+  "routes": { "fromentine-yeu": "Fromentine → Île d'Yeu", "yeu-fromentine": "Île d'Yeu → Fromentine" }
+}

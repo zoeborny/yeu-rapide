@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Yeu Rapide : réservez vite votre traversée pour l'Île d'Yeu",
+    "description": "Tous les horaires de bateaux vers l'Île d'Yeu, avec places restantes et prix. Préparez votre réservation officielle en un clic."
+  },
+  "nav": { "home": "Accueil", "trips": "Traversées", "language": "English" },
+  "home": {
+    "title": "Réservez votre traversée vers l'Île d'Yeu, plus vite.",
+    "subtitle": "Tous les départs du jour, places restantes et prix. Un clic prépare votre réservation sur le site officiel. Vous n'avez plus qu'à payer.",
+    "cta": "Voir les traversées"
+  },
+  "trips": {
+    "title": "Traversées",
+    "route": "Trajet",
+    "date": "Date",
+    "search": "Rechercher",
+    "seatsLeft": "{count} places restantes",
+    "soldOut": "Complet",
+    "priceRange": "de {min} à {max}",
+    "departure": "Départ",
+    "book": "Préparer ma réservation",
+    "official": "Site officiel",
+    "empty": "Aucune traversée trouvée pour cette date.",
+    "error": "Impossible de charger les horaires pour le moment."
+  },
+  "routes": { "fromentine-yeu": "Fromentine → Île d'Yeu", "yeu-fromentine": "Île d'Yeu → Fromentine" }
+}

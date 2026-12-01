@@ -1,0 +1,9 @@
+{
+  "name": "Yeu Rapide",
+  "short_name": "Yeu Rapide",
+  "start_url": "/fr",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#0b5cab",
+  "icons": []
+}

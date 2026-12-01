@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Yeu Rapide helper",
+  "version": "0.1.0",
+  "description": "Prepares your official Yeu Continent booking up to the payment page.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://resa3.yeu-continent.fr/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
