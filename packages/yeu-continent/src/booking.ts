@@ -167,10 +167,15 @@ export async function prepareBooking(
   const prestations = prestationsData.liste_prestations ?? [];
 
   const voyagePrestations = intent.items.map((item) => {
-    const code =
-      item.kind === 'passenger' ? (item.code === 'ADULT' ? '101' : item.code) : item.code;
-    const catalog = prestations.find((p) => p.code_tarif === code);
-    if (!catalog) throw new Error(`Tariff ${code} is unavailable`);
+    let catalog: PrestationRow | undefined;
+    if (item.kind === 'passenger' && item.code === 'ADULT') {
+      catalog =
+        prestations.find((p) => p.libelle.toLowerCase().includes('26 ans')) ??
+        prestations.find((p) => p.code_tarif === '101' || p.code_tarif === '121');
+    } else {
+      catalog = prestations.find((p) => p.code_tarif === item.code);
+    }
+    if (!catalog) throw new Error(`Adult or tariff ${item.code} is unavailable`);
     return {
       code_tarif: catalog.code_tarif,
       quantite: item.count,
