@@ -35,13 +35,14 @@ async function main() {
   const intent = intentFromHash(location.hash);
   if (!intent) return; // nothing to do: normal visit
   const profile = await loadProfile();
-  if (!profile) return banner('Yeu Rapide: no profile found. Fill it in the app first.', true);
   try {
     await prepareBooking(intent, profile, {
       origin: location.origin,
       onStep: (s) => banner(`Yeu Rapide: ${s}…`),
     });
-    banner('Yeu Rapide: ready. Check the recap, tick the boxes and pay.');
+    history.replaceState(null, '', location.pathname + location.search);
+    banner('Yeu Rapide: prefilling complete. Reloading the official reservation…');
+    location.reload();
   } catch (e) {
     banner(`Yeu Rapide: ${(e as Error).message}`, true);
   }
