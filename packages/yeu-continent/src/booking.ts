@@ -116,7 +116,6 @@ export async function prepareBooking(
   const numPassage = 0;
 
   ctx.onStep?.('route-date');
-  await callGet(ctx.origin, 'liste_voyages');
   await callGet(ctx.origin, 'set_voyage_session', {
     id_voyage: route.idVoyage,
     libelle: route.libelle,
@@ -235,3 +234,4 @@ export async function prepareBooking(
   await callGet(ctx.origin, 'reserver');
   await callGet(ctx.origin, 'recap_resa_html');
 }
+
