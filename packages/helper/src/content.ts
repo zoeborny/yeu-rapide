@@ -80,16 +80,25 @@ async function openPrestationsUi() {
 }
 
 async function fillProfileUi(profile: Profile) {
-  const setValue = (element: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, value: string) => {
+  const setValue = (
+    element: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+    value: string,
+  ) => {
     element.value = value;
     element.dispatchEvent(new Event('input', { bubbles: true }));
     element.dispatchEvent(new Event('change', { bubbles: true }));
   };
-  const controls = [...document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input,select,textarea')];
-  const find = (patterns: string[]) => controls.find((node) => {
-    const text = `${node.id} ${node.name ?? ''} ${node.getAttribute('placeholder') ?? ''}`.toLowerCase();
-    return patterns.some((pattern) => text.includes(pattern));
-  });
+  const controls = [
+    ...document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      'input,select,textarea',
+    ),
+  ];
+  const find = (patterns: string[]) =>
+    controls.find((node) => {
+      const text =
+        `${node.id} ${node.name ?? ''} ${node.getAttribute('placeholder') ?? ''}`.toLowerCase();
+      return patterns.some((pattern) => text.includes(pattern));
+    });
 
   const civility = find(['civilite', 'civilité']);
   if (civility instanceof HTMLSelectElement) setValue(civility, profile.civility);
@@ -116,9 +125,10 @@ async function main() {
   if (!intent) return; // nothing to do: normal visit
   const profile = await loadProfile();
   try {
-    const routeLabel = intent.routeId === 'yeu-fromentine'
-      ? 'Trajet Simple départ Yeu'
-      : 'Trajet Simple départ Fromentine';
+    const routeLabel =
+      intent.routeId === 'yeu-fromentine'
+        ? 'Trajet Simple départ Yeu'
+        : 'Trajet Simple départ Fromentine';
     await selectVoyageUi(routeLabel);
     await selectDateUi(intent.date);
     await prepareBooking(intent, profile, {

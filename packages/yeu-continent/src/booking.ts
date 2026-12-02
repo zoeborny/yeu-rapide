@@ -234,4 +234,3 @@ export async function prepareBooking(
   await callGet(ctx.origin, 'reserver');
   await callGet(ctx.origin, 'recap_resa_html');
 }
-
