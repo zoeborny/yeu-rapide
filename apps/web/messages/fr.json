@@ -14,6 +14,7 @@
     "route": "Trajet",
     "date": "Date",
     "search": "Rechercher",
+    "loading": "Chargement des traversées…",
     "seatsLeft": "{count} places restantes",
     "soldOut": "Complet",
     "priceRange": "de {min} à {max}",
@@ -23,5 +24,8 @@
     "empty": "Aucune traversée trouvée pour cette date.",
     "error": "Impossible de charger les horaires pour le moment."
   },
-  "routes": { "fromentine-yeu": "Fromentine → Île d'Yeu", "yeu-fromentine": "Île d'Yeu → Fromentine" }
+  "routes": {
+    "fromentine-yeu": "Fromentine → Île d'Yeu",
+    "yeu-fromentine": "Île d'Yeu → Fromentine"
+  }
 }

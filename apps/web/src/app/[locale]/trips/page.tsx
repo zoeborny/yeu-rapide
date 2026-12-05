@@ -47,7 +47,7 @@ export default async function TripsPage({
         route={route}
         date={date}
         routeOptions={ROUTES.map((value) => ({ value, label: tr(value) }))}
-        labels={{ route: t('route'), date: t('date') }}
+        labels={{ route: t('route'), date: t('date'), loading: t('loading') }}
       />
 
       {trips === null && <p>{t('error')}</p>}
