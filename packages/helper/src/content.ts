@@ -212,6 +212,24 @@ async function addAdultPassengerUi() {
   await waitFor(1200);
 }
 
+async function resetOfficialCartUi() {
+  const reset = [...document.querySelectorAll<HTMLButtonElement>('button')].find((node) =>
+    node.textContent?.includes('Réinitialiser mes choix'),
+  );
+  if (reset) {
+    reset.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await waitFor(1000);
+  }
+
+  const clearCart = [...document.querySelectorAll<HTMLButtonElement>('button')].find((node) =>
+    node.textContent?.includes('Vider mon panier'),
+  );
+  if (clearCart) {
+    clearCart.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await waitFor(1000);
+  }
+}
+
 async function main() {
   const intent = intentFromHash(location.hash);
   if (!intent) return;
@@ -219,6 +237,7 @@ async function main() {
   await waitForControls();
   const profile = await loadProfile();
   try {
+    await resetOfficialCartUi();
     const routeLabel =
       intent.routeId === 'yeu-fromentine'
         ? 'Trajet Simple départ Yeu'
