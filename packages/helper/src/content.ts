@@ -35,6 +35,18 @@ function waitFor(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+async function waitForControls(timeoutMs = 30000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (
+      document.querySelector('select') &&
+      document.querySelector('.template-passage, #template_horaires_0')
+    )
+      return;
+    await waitFor(250);
+  }
+}
+
 async function selectVoyageUi(label: string) {
   const select = [...document.querySelectorAll<HTMLSelectElement>('select')].find((node) =>
     [...node.options].some((option) => option.text.trim() === label),
@@ -47,10 +59,31 @@ async function selectVoyageUi(label: string) {
 }
 
 async function selectDateUi(date: string) {
-  const day = String(Number(date.slice(-2)));
+  const match = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(date);
+  if (!match) throw new Error(`Invalid date: ${date}`);
+  const year = match[1]!;
+  const month = match[2]!;
+  const dayText = match[3]!;
+  const day = String(Number(dayText));
   await waitFor(1000);
-  const target = [...document.querySelectorAll<HTMLElement>('table a')].find(
-    (node) => node.textContent?.trim() === day,
+
+  const yearSelect = document.querySelector<HTMLSelectElement>('select.ui-datepicker-year');
+  if (yearSelect) {
+    yearSelect.value = year;
+    yearSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  const monthSelect = document.querySelector<HTMLSelectElement>('select.ui-datepicker-month');
+  if (monthSelect) {
+    monthSelect.value = String(Number(month) - 1);
+    monthSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  await waitFor(800);
+
+  const target = [
+    ...document.querySelectorAll<HTMLElement>('table.ui-datepicker-calendar td a'),
+  ].find(
+    (node) => node.textContent?.trim() === day && !node.closest('.ui-datepicker-unselectable'),
   );
   if (!target) throw new Error(`Date control not found: ${date}`);
   target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
@@ -122,7 +155,9 @@ async function fillProfileUi(profile: Profile) {
 
 async function main() {
   const intent = intentFromHash(location.hash);
-  if (!intent) return; // nothing to do: normal visit
+  if (!intent) return;
+  banner(`Yeu Rapide: preparing ${intent.routeId} — ${intent.date} at ${intent.departureTime}`);
+  await waitForControls();
   const profile = await loadProfile();
   try {
     const routeLabel =
