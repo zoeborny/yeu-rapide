@@ -231,6 +231,7 @@ async function resetOfficialCartUi() {
 }
 
 async function main() {
+  banner('Yeu Rapide: helper loaded');
   const intent = intentFromHash(location.hash);
   if (!intent) return;
   banner(`Yeu Rapide: preparing ${intent.routeId} — ${intent.date} at ${intent.departureTime}`);
