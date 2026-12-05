@@ -38,9 +38,12 @@ function waitFor(ms: number) {
 async function waitForControls(timeoutMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    if ([...document.querySelectorAll<HTMLSelectElement>('select')].some((node) =>
+    if (
+      [...document.querySelectorAll<HTMLSelectElement>('select')].some((node) =>
         [...node.options].some((option) => option.text.includes('Trajet Simple')),
-      )) return;
+      )
+    )
+      return;
     await waitFor(250);
   }
 }

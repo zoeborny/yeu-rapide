@@ -136,7 +136,10 @@ export async function prepareBooking(
   const rows = (schedule.liste_horaires ?? []) as ScheduleRow[];
   const targetTime = normalizeTime(intent.departureTime);
   const row = rows.find((item) => normalizeTime(item.heure_depart ?? '') === targetTime);
-  if (!row) throw new Error(`Crossing ${intent.departureTime} is no longer available`);
+  if (!row) {
+    const available = rows.map((item) => normalizeTime(item.heure_depart ?? '')).filter(Boolean);
+    throw new Error(`Crossing ${intent.departureTime} is no longer available. Available: ${available.join(', ')}`);
+  }
 
   const passage = {
     code_gare_depart: row.code_gare_depart,
