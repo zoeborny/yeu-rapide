@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { yeuContinent } from '@yeu-rapide/yeu-continent';
 import type { Trip, TripIntent } from '@yeu-rapide/core';
+import TripSearch from '@/components/TripSearch';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,27 +43,12 @@ export default async function TripsPage({
   return (
     <main>
       <h1>{t('title')}</h1>
-      <form className="search">
-        <label>
-          {t('route')}
-          <br />
-          <select name="route" defaultValue={route}>
-            {ROUTES.map((r) => (
-              <option key={r} value={r}>
-                {tr(r)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t('date')}
-          <br />
-          <input type="date" name="date" defaultValue={date} />
-        </label>
-        <button className="btn" type="submit">
-          {t('search')}
-        </button>
-      </form>
+      <TripSearch
+        route={route}
+        date={date}
+        routeOptions={ROUTES.map((value) => ({ value, label: tr(value) }))}
+        labels={{ route: t('route'), date: t('date') }}
+      />
 
       {trips === null && <p>{t('error')}</p>}
       {trips?.length === 0 && <p>{t('empty')}</p>}

@@ -139,7 +139,13 @@ async function liveTimetable(query: TimetableQuery): Promise<Trip[]> {
     num_voyage: route.numVoyage,
   });
 
-  await getJson('liste_dates', cookie, { num_voyage: route.numVoyage });
+  const dateOptions = await getJson('liste_dates', cookie, { num_voyage: route.numVoyage });
+  const dates = ((dateOptions.liste_dates ?? []) as { dates_possibles?: string[] }[]).flatMap(
+    (entry) => entry.dates_possibles ?? [],
+  );
+  if (dates.length > 0 && !dates.includes(compactDate(query.date))) {
+    throw new Error('The selected date is outside the official reservation calendar');
+  }
 
   await getJson('set_date_depart', cookie, {
     date_depart: compactDate(query.date),
