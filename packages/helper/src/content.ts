@@ -108,15 +108,36 @@ async function selectScheduleUi(departureTime: string) {
     const cards = [...document.querySelectorAll<HTMLElement>('.template-passage')].filter(
       (node) => getComputedStyle(node).display !== 'none',
     );
-    const card = cards.find((node) => {
+    const cardIndex = cards.findIndex((node) => {
       const text = node.textContent?.replace(/\s+/g, ' ') ?? '';
       return text.includes(`à ${display}`);
     });
-    if (card) {
-      card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-      const jquery = (window as any).jQuery ?? (window as any).$;
-      jquery?.(card).trigger('click');
-      await waitFor(1500);
+    if (cardIndex >= 0) {
+      const digits = normalized;
+      const horaire = {
+        id_croisiere: '',
+        heure_depart: String(Number(digits)),
+        date_depart: '',
+        code_gare_depart: '2',
+        rang: cardIndex,
+        libelle: '',
+        texte_heure_depart: '',
+        places_dispos: 0,
+        prix_min: 0,
+        prix_max: 0,
+      };
+      const card = cards[cardIndex];
+      const hiddenId = card?.id.match(/_([0-9]+)$/)?.[1];
+      if (hiddenId) horaire.rang = Number(hiddenId);
+      const select = (window as any).selectionner_horaire;
+      if (typeof select === 'function') {
+        select(0, cardIndex, horaire, '');
+      } else {
+        card?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        const jquery = (window as any).jQuery ?? (window as any).$;
+        jquery?.(card).trigger('click');
+      }
+      await waitFor(3000);
       return;
     }
     await waitFor(500);
@@ -174,6 +195,23 @@ async function fillProfileUi(profile: Profile) {
   if (country) setValue(country, profile.country);
 }
 
+async function addAdultPassengerUi() {
+  await waitFor(1000);
+  const trigger = document.querySelector<HTMLElement>('#ajoutVoyageur');
+  if (!trigger) return;
+  trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  const jquery = (window as any).jQuery ?? (window as any).$;
+  jquery?.(trigger).trigger('click');
+  await waitFor(800);
+
+  const adult = document.querySelector<HTMLElement>(
+    '#passager_P_0, a.code_tarif_121, a.code_tarif_101',
+  );
+  if (!adult) throw new Error('Adult passenger tariff control not found');
+  jquery?.(adult).trigger('click');
+  await waitFor(1200);
+}
+
 async function main() {
   const intent = intentFromHash(location.hash);
   if (!intent) return;
@@ -192,6 +230,8 @@ async function main() {
       origin: location.origin,
       onStep: (s) => banner(`Yeu Rapide: ${s}…`),
     });
+    await openPrestationsUi();
+    await addAdultPassengerUi();
     if (profile) {
       await fillProfileUi(profile);
     }
