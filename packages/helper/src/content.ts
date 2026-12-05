@@ -103,14 +103,25 @@ async function selectDateUi(date: string) {
 async function selectScheduleUi(departureTime: string) {
   const normalized = departureTime.replace(':', '').padStart(4, '0');
   const display = `${normalized.slice(0, 2)}h${normalized.slice(2)}`;
-  await waitFor(800);
-  const cards = [...document.querySelectorAll<HTMLElement>('.template-passage')].filter(
-    (node) => getComputedStyle(node).display !== 'none',
-  );
-  const card = cards.find((node) => node.textContent?.includes(display));
-  if (!card) throw new Error(`Schedule control not found: ${display}`);
-  card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-  await waitFor(1500);
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const cards = [...document.querySelectorAll<HTMLElement>('.template-passage')].filter(
+      (node) => getComputedStyle(node).display !== 'none',
+    );
+    const card = cards.find((node) => {
+      const text = node.textContent?.replace(/\s+/g, ' ') ?? '';
+      return text.includes(`à ${display}`);
+    });
+    if (card) {
+      card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      const jquery = (window as any).jQuery ?? (window as any).$;
+      jquery?.(card).trigger('click');
+      await waitFor(1500);
+      return;
+    }
+    await waitFor(500);
+  }
+  throw new Error(`Schedule control not found: ${display}`);
 }
 
 async function openPrestationsUi() {
@@ -176,12 +187,11 @@ async function main() {
         : 'Trajet Simple départ Fromentine';
     await selectVoyageUi(routeLabel);
     await selectDateUi(intent.date);
+    await selectScheduleUi(intent.departureTime);
     await prepareBooking(intent, profile, {
       origin: location.origin,
       onStep: (s) => banner(`Yeu Rapide: ${s}…`),
     });
-    await selectScheduleUi(intent.departureTime);
-    await openPrestationsUi();
     if (profile) {
       await fillProfileUi(profile);
     }
