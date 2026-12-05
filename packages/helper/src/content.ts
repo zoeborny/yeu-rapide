@@ -48,14 +48,20 @@ async function waitForControls(timeoutMs = 30000) {
 }
 
 async function selectVoyageUi(label: string) {
-  const select = [...document.querySelectorAll<HTMLSelectElement>('select')].find((node) =>
-    [...node.options].some((option) => option.text.trim() === label),
-  );
-  if (!select) throw new Error(`Voyage control not found: ${label}`);
-  const option = [...select.options].find((node) => node.text.trim() === label);
-  select.value = option?.value ?? '';
-  select.dispatchEvent(new Event('change', { bubbles: true }));
-  await waitFor(1200);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const select = [...document.querySelectorAll<HTMLSelectElement>('select')].find((node) =>
+      [...node.options].some((option) => option.text.trim() === label),
+    );
+    if (select) {
+      const option = [...select.options].find((node) => node.text.trim() === label);
+      select.value = option?.value ?? '';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      await waitFor(1200);
+      return;
+    }
+    await waitFor(500);
+  }
+  throw new Error(`Voyage control not found: ${label}`);
 }
 
 async function selectDateUi(date: string) {
