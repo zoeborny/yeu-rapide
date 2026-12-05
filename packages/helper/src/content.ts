@@ -38,11 +38,9 @@ function waitFor(ms: number) {
 async function waitForControls(timeoutMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    if (
-      document.querySelector('select') &&
-      document.querySelector('.template-passage, #template_horaires_0')
-    )
-      return;
+    if ([...document.querySelectorAll<HTMLSelectElement>('select')].some((node) =>
+        [...node.options].some((option) => option.text.includes('Trajet Simple')),
+      )) return;
     await waitFor(250);
   }
 }
@@ -56,6 +54,9 @@ async function selectVoyageUi(label: string) {
       const option = [...select.options].find((node) => node.text.trim() === label);
       select.value = option?.value ?? '';
       select.dispatchEvent(new Event('change', { bubbles: true }));
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+      const jquery = (window as any).jQuery ?? (window as any).$;
+      jquery?.(select).trigger('change');
       await waitFor(1200);
       return;
     }
